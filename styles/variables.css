@@ -4,8 +4,14 @@
 
   --font-weight-text: 400;
   --font-weight-title: 700;
+  --card-label-stroke: #000;
+  --accent-color: #000;
+  --button-text-color: #fff;
+  --contour-color: #000;
+  --animation-fill-color: #f00;
 
   --content-width: clamp(320px, 100%, 700px);
+  --page-top-space: 80px;
 
   --page-background:
     repeating-linear-gradient(
