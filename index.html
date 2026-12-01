@@ -11,8 +11,51 @@
     <link rel="stylesheet" href="./styles/animations.css" />
   </head>
   <body class="page">
-    <header class="header"></header>
-    <main></main>
+    <header class="header content-width">
+      <a class="header__logo" href="#" aria-label="На главную">&lt;/HTML&gt;</a>
+      <h1 class="header__title">ЗАКРЫВАЮЩИЙ ТЕГ</h1>
+    </header>
+    <main class="main content-width">
+      <section class="cards" aria-label="Истории о спринтах">
+        <article class="card">
+          <h2 class="card__title">Фритрек и нулевой спринт: Подготовка к работе</h2>
+          <div class="card__image-wrapper">
+            <img
+              class="card__image"
+              src="./images/c0135c1ad4694dbc01d70a766d579d5fa894af53.png"
+              alt="Пиксельный фургон на ночной улице"
+            />
+          </div>
+          <div class="card__content">
+            <div class="card__text">
+              <p>Это было самое начало пути. На этом этапе важно было проникнуться основными особенностями и настроиться на учёбу. И, возможно, подумать, как новые знания могут повлиять на ваше будущее.</p>
+              <p>Место для ваших воспоминаний о начале обучения.</p>
+            </div>
+            <div class="card__actions">
+              <button class="card__icon-button" type="button" aria-label="Поставить лайк">
+                <svg class="like-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21s-1.45-1.32-3.1-2.88C5.4 14.8 2 11.6 2 7.75 2 4.57 4.42 2 7.4 2c1.78 0 3.48.9 4.6 2.32C13.12 2.9 14.82 2 16.6 2 19.58 2 22 4.57 22 7.75c0 3.85-3.4 7.05-6.9 10.37C13.45 19.68 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </button>
+              <button class="card__like-button" type="button"><span class="button__text">Like</span></button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <button class="save-button" type="button">
+        <svg class="save-button__icon" aria-hidden="true"><use href="./svg/symbols.svg#icon-floppy"></use></svg>
+        <span class="button__text">Сохранить на память</span>
+      </button>
+
+      <dialog class="dialog" aria-labelledby="dialog-title">
+        <div class="dialog__content">
+          <svg class="dialog__icon" aria-hidden="true"><use href="./svg/symbols.svg#icon-floppy"></use></svg>
+          <h2 class="dialog__title" id="dialog-title">Вставьте дискету, чтобы продолжить</h2>
+        </div>
+        <button class="dialog__button" type="button"><span class="button__text">ОК</span></button>
+      </dialog>
+    </main>
     <script src="./scripts/like.js"></script>
   </body>
 </html>
