@@ -1,17 +1,18 @@
-/* Animations for the exact Figma-exported pixel heart */
+/* Пиксельное сердце собрано из SVG-слоёв, экспортированных из Figma. */
 .like-icon {
   display: block;
-  inline-size: 24px;
-  block-size: 22px;
+  inline-size: 27px;
+  block-size: 24px;
   overflow: visible;
-  transform-origin: center;
   shape-rendering: crispEdges;
 }
 
 .like-icon .heart {
+  transform-box: fill-box;
   transform-origin: center;
 }
 
+/* Исходное состояние: чёрный контур, внутренние слои прозрачные. */
 .like-icon .contour {
   fill: var(--contour-color);
   transition: fill 0.1s linear;
@@ -28,19 +29,35 @@
 }
 
 .like-icon .sparks {
-  opacity: 0;
   fill: var(--animation-fill-color);
+  opacity: 0;
 }
 
-.like-icon:hover .core,
-.like-icon:active .core,
+/* Наведение на ещё не лайкнутое сердце: вся фигура становится чёрной. */
+.like-icon:not(.is-liked):hover .contour,
+.like-icon:not(.is-liked):hover .main-body,
+.like-icon:not(.is-liked):hover .core {
+  fill: var(--contour-color);
+  transition: fill 0.1s linear;
+}
+
+/* Пока мышь нажата: краснеют сердцевина и тело, контур остаётся чёрным. */
+.like-icon:active .core {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear;
+}
+
+.like-icon:active .main-body {
+  fill: var(--animation-fill-color);
+  transition: fill 0.3s linear 0.05s;
+}
+
+/* После клика скрипт ставит .is-liked: заливка идёт core → body → contour. */
 .like-icon.is-liked .core {
   fill: var(--animation-fill-color);
   transition: fill 0.3s linear;
 }
 
-.like-icon:hover .main-body,
-.like-icon:active .main-body,
 .like-icon.is-liked .main-body {
   fill: var(--animation-fill-color);
   transition: fill 0.3s linear 0.05s;
@@ -51,6 +68,7 @@
   transition: fill 0.3s linear 0.06s;
 }
 
+/* Сердце увеличивается и возвращается; искры появляются один раз. */
 .like-icon.is-liked .heart {
   animation: heart-scale 0.3s ease-in 0.1s 1;
 }
@@ -80,7 +98,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .like-icon * {
+  .like-icon *,
+  .like-icon.is-liked .heart,
+  .like-icon.is-liked .sparks {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }

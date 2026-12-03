@@ -167,14 +167,9 @@
 
 .like-icon {
   display: block;
-  inline-size: 24px;
+  inline-size: 27px;
   block-size: 24px;
   shape-rendering: crispEdges;
-}
-
-.card__icon-button .like-icon {
-  inline-size: 22px;
-  block-size: 18px;
 }
 
 .card__like-button,
